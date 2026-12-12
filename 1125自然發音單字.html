@@ -58,6 +58,8 @@ h1{font-size:1.5rem;text-align:center;margin:8px 0 16px}
 .rec-list{list-style:none;padding:0;margin:0}
 .rec-list li{padding:8px 0;border-top:1px solid #e2e8f0}
 .rec-a{color:#dc2626;font-weight:700}
+.voice-row{display:flex;align-items:center;justify-content:center;gap:6px;margin:-6px 0 14px;font-weight:800;color:#475569;font-size:.9rem}
+.voice-row select{min-height:42px;max-width:62%;font-size:.95rem;border:2px solid #e2e8f0;border-radius:999px;padding:4px 12px;background:#fff;font-family:inherit;font-weight:700;color:#334155}
 .all-title{margin:28px 0 4px;font-weight:900;font-size:1.15rem;text-align:left}
 .all-list{list-style:none;padding:0;margin:0;text-align:left}
 .all-list li{padding:12px 0;border-bottom:1px solid #e2e8f0}
@@ -97,6 +99,8 @@ h1{font-size:1.5rem;text-align:center;margin:8px 0 16px}
     <button class="speed-btn active" onclick="setSpeed(0.75)" data-rate="0.75">正常 🚶</button>
     <button class="speed-btn" onclick="setSpeed(1.25)" data-rate="1.25">快 🐇</button>
   </div>
+
+  <div class="voice-row"><label for="voiceSel">🗣️ 目前語音：</label><select id="voiceSel" onchange="setVoice(this.value)"></select></div>
 
   <button class="mat-btn" onclick="showMaterial()">📖 本次教材內容</button>
 
@@ -160,11 +164,26 @@ const PICS = {
 };
 
 /* ---------- 發音 ---------- */
-let _voices = [], currentRate = 0.75;
-function loadVoices(){ try{ _voices = window.speechSynthesis.getVoices(); }catch(e){} }
+let _voices = [], currentRate = 0.75, chosenVoice = '';
+try{ chosenVoice = localStorage.getItem('ewq-voice') || ''; }catch(e){}
+function loadVoices(){ try{ _voices = window.speechSynthesis.getVoices(); }catch(e){} fillVoices(); }
+function fillVoices(){
+  const sel = document.getElementById('voiceSel'); if (!sel) return;
+  const list = _voices.filter(v => /^en[-_]US/.test(v.lang)), auto = autoVoice();
+  sel.innerHTML = '<option value="">自動' + (auto ? '（' + esc(auto.name) + '）' : '') + '</option>' +
+    list.map(v => '<option value="' + esc(v.name).replace(/"/g,'&quot;') + '"' + (v.name === chosenVoice ? ' selected' : '') + '>' + esc(v.name) + '</option>').join('');
+}
+function setVoice(n){
+  chosenVoice = n; try{ localStorage.setItem('ewq-voice', n); }catch(e){}
+  speak('Hello! Nice to meet you.');
+}
+function getBestVoice(){
+  if (chosenVoice){ const f = _voices.find(v => v.name === chosenVoice); if (f) return f; }
+  return autoVoice();
+}
 loadVoices();
 if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = loadVoices;
-function getBestVoice(){
+function autoVoice(){
   const pref = [
     v => /^en[-_]US/.test(v.lang) && /(premium|enhanced|natural|高品質|優化)/i.test(v.name),
     v => /^en[-_]US/.test(v.lang) && /^(Ava|Zoe|Evan|Allison)\b/.test(v.name),
