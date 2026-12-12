@@ -189,6 +189,8 @@ loadVoices();
 if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = loadVoices;
 function getBestVoice(){
   const pref = [
+    v => /^en[-_]US/.test(v.lang) && /(premium|enhanced|natural|高品質|優化)/i.test(v.name),
+    v => /^en[-_]US/.test(v.lang) && /^(Ava|Zoe|Evan|Allison)\b/.test(v.name),
     v => v.name === 'Google US English',
     v => v.name.includes('Samantha'),
     v => v.lang === 'en-US' && v.localService,
