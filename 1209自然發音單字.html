@@ -100,8 +100,6 @@ h1{font-size:1.5rem;text-align:center;margin:8px 0 16px}
     <button class="speed-btn" onclick="setSpeed(1.25)" data-rate="1.25">快 🐇</button>
   </div>
 
-  <div class="voice-row"><label for="voiceSel">🗣️ 目前語音：</label><select id="voiceSel" onchange="setVoice(this.value)"></select></div>
-
   <button class="mat-btn" onclick="showMaterial()">📖 本次教材內容</button>
 
   <div class="tabs">
@@ -188,7 +186,6 @@ const PICS = {
 
 /* ---------- 發音 ---------- */
 let _voices = [], currentRate = 0.75, chosenVoice = '';
-try{ chosenVoice = localStorage.getItem('ewq-voice') || ''; }catch(e){}
 function loadVoices(){ try{ _voices = window.speechSynthesis.getVoices(); }catch(e){} fillVoices(); }
 function fillVoices(){
   const sel = document.getElementById('voiceSel'); if (!sel) return;
