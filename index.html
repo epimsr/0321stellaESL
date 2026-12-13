@@ -38,6 +38,16 @@
             letter-spacing: 2px;
         }
 
+        /* 標語下方的快速按鈕：跳到 Stella／Diane 欄 */
+        html { scroll-behavior: smooth; }
+        .jump { display: flex; justify-content: center; gap: 16px; margin-top: 18px; }
+        .jump a { flex: 0 1 180px; min-height: 48px; display: flex; align-items: center; justify-content: center;
+            border-radius: 12px; font-size: 1.15rem; font-weight: bold; text-decoration: none; color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.12); }
+        .jump-stella { background-color: #3498db; }
+        .jump-diane { background-color: #e91e63; }
+        .column { scroll-margin-top: 12px; }
+
         /* 兩欄佈局容器 */
         .container {
             display: flex;
@@ -110,10 +120,14 @@
     <header>
         <h1>帥帥家學習網</h1>
         <div class="slogan">萬事起頭難  努力不嫌晚</div>
+        <nav class="jump">
+            <a class="jump-stella" href="#stella">Stella ↓</a>
+            <a class="jump-diane" href="#diane">Diane ↓</a>
+        </nav>
     </header>
 
     <div class="container">
-        <div class="column stella-col">
+        <div class="column stella-col" id="stella">
            
             <h2>Stella</h2> 
             
@@ -165,7 +179,7 @@
             </div>
         </div>
 
-        <div class="column diane-col">
+        <div class="column diane-col" id="diane">
             <h2>Diane</h2>
             
             <div class="subject-section">
